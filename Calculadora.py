@@ -1,20 +1,40 @@
-print ('Calculadora Python por @ednando.dev')
-num1 = float(input('Digite o primeiro número: '))
-operação = input('Escolha uma operação: \n 1 - Adição\n 2 - Subtração\n 3 - Multiplicação\n 4 - Divisão\n 0 - Encerrar\n')
-num2 = float(input('Digite o segundo número: '))
-if operação == '1':
-    resultado = num1 + num2
-    print ((f'O resultado da soma entre {num1} e {num2} é: {resultado}'))
-elif operação == '2':
-    resultado = num1 - num2
-    print((f'O resultado da subtração entre {num1} e {num2} é: {resultado}'))
-elif operação == '3':
-     resultado = num1 * num2
-     print((f'O resultado da multiplicação entre {num1} e {num2} é: {resultado}'))
-elif operação == '4':
-    if num2 != 0:
-     resultado = num1 / num2
-     print((f'O resultado da divisão entre {num1} e {num2} é: {resultado}'))
-elif operação == '0':
-     print('Encerrou o programa')
-else: print('Erro')
+print('Calculadora Python por @ednando.dev')
+
+while True:
+    print()
+    try:
+        num1 = float(input('Digite o primeiro número: '))
+    except ValueError:
+        print('Digite apenas números.')
+        continue
+
+    operação = input('Digite a operação (+, -, *, /) ou 0 para encerrar: ').strip()
+    
+    if operação == '0':
+        print('Você encerrou o programa. Até mais :)')
+        break
+    
+    if operação not in ('+', '-', '*', '/'):
+        print('Opção inválida. Tente de novo.')
+        continue
+    
+    try:
+        num2 = float(input('Digite o segundo número: '))
+    except ValueError:
+        print('Digite apenas números.')
+        continue
+    
+    try:
+        if operação == '+':
+            resultado = num1 + num2
+        elif operação == '-':
+            resultado = num1 - num2
+        elif operação == '*':
+            resultado = num1 * num2
+        elif operação == '/':
+            resultado = num1 / num2
+    except ZeroDivisionError:
+        print('Não é possível dividir por zero.')
+        continue
+    
+    print(f'O resultado entre {num1} {operação} {num2} = {resultado}')
